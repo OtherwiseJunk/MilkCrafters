@@ -54,6 +54,6 @@ describe('universalis', () => {
     await fetchMarketData('Adamantoise', Array.from({ length: 150 }, (_, i) => i + 1), (done, total) => {
       progress.push({ done, total })
     })
-    expect(progress.at(-1)).toEqual({ done: 2, total: 2 })
+    expect(progress[progress.length - 1]).toEqual({ done: 2, total: 2 })
   })
 })
