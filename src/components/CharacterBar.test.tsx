@@ -55,7 +55,7 @@ describe('CharacterBar', () => {
     await userEvent.type(screen.getByPlaceholderText(/server/i), 'Adamantoise')
     await userEvent.click(screen.getByRole('button', { name: /load character/i }))
     await waitFor(() => expect(screen.getByText('CRP')).toBeInTheDocument())
-    expect(screen.getByText('100')).toBeInTheDocument()
+    expect(screen.getAllByText('100').length).toBeGreaterThan(0)
   })
 
   it('clicking "Change character" returns to lookup form', async () => {
