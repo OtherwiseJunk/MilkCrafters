@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { CharacterData, JobLevels, JobAbbreviation } from '../types'
+import type { CharacterData, JobLevels } from '../types'
 import { JOB_ABBREVIATIONS, JOB_TO_TEAMCRAFT } from '../types'
 import { loadCharacter } from '../api/xivapi'
 
