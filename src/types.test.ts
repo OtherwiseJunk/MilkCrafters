@@ -36,4 +36,26 @@ describe('types', () => {
     }
     expect(cr.score).toBe(2250)
   })
+
+  it('CharacterData has optional avatarUrl', () => {
+    const cd: CharacterData = {
+      id: '12345678',
+      name: 'Test Char',
+      server: 'Adamantoise',
+      jobLevels: { CRP: 100, BSM: 100, ARM: 100, GSM: 100, LTW: 100, WVR: 100, ALC: 100, CUL: 100 },
+    }
+    expect(cd.avatarUrl).toBeUndefined()
+  })
+
+  it('World has id and name', () => {
+    const w: World = { id: 73, name: 'Adamantoise' }
+    expect(w.name).toBe('Adamantoise')
+  })
+
+  it('MarketData maps itemId to MarketListing', () => {
+    const md: MarketData = {
+      100: { minPriceNQ: 500, minPriceHQ: 0, nqSaleVelocity: 3, hqSaleVelocity: 0, averagePriceNQ: 510, averagePriceHQ: 0 },
+    }
+    expect(md[100].minPriceNQ).toBe(500)
+  })
 })
