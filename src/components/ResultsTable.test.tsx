@@ -69,7 +69,7 @@ describe('ResultsTable', () => {
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null)
     render(<ResultsTable results={[makeResult()]} />)
     await userEvent.click(screen.getByText('Iron Ingot'))
-    expect(openSpy).toHaveBeenCalledWith('https://universalis.app/market/100', '_blank')
+    expect(openSpy).toHaveBeenCalledWith('https://universalis.app/market/100', '_blank', 'noopener,noreferrer')
     openSpy.mockRestore()
   })
 })

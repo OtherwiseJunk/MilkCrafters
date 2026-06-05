@@ -62,7 +62,7 @@ export default function ResultsTable({ results }: Props) {
                 onClick={() => handleSort(col.key)}
               >
                 <span>{col.label}</span>
-                {sortKey === col.key && (
+                {effectiveSortKey === col.key && (
                   <span>{sortDir === 'desc' ? ' ▼' : ' ▲'}</span>
                 )}
               </th>
@@ -77,10 +77,10 @@ export default function ResultsTable({ results }: Props) {
               </td>
             </tr>
           )}
-          {sorted.map(r => (
+          {sorted.map((r, idx) => (
             <tr
-              key={`${r.recipe.id}-${r.itemId}`}
-              onClick={() => window.open(`https://universalis.app/market/${r.itemId}`, '_blank')}
+              key={`${r.recipe.id}-${r.itemId}-${idx}`}
+              onClick={() => window.open(`https://universalis.app/market/${r.itemId}`, '_blank', 'noopener,noreferrer')}
               className={`border-b border-gray-700 cursor-pointer hover:bg-gray-700 ${
                 r.hasCraftableIngredients ? 'bg-yellow-900/30' : 'bg-gray-800'
               }`}
